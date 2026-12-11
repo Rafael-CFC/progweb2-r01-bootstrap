@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roteiro 01 — Bootstrap 5 &amp; Layout Responsivo | ProgWeb 2</title>
+  <!-- Bootstrap 5 CSS e Bootstrap Icons (CDN jsDelivr) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-light">
+
+  <!-- Barra de navegação responsiva -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#"><i class="bi bi-people-fill me-2"></i>Cadastro de Clientes</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+              aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#cadastro">Cadastro</a></li>
+          <li class="nav-item"><a class="nav-link" href="#componentes">Componentes</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#modalSobre">Sobre</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero py-5 mb-4">
+    <div class="container">
+      <span class="badge bg-warning text-dark mb-2">ROTEIRO PRÁTICO 01</span>
+      <h1 class="display-6 fw-bold">Bootstrap 5 &amp; Layout Responsivo Estático</h1>
+      <p class="lead mb-0">Grid de 12 colunas, formulários, cards, botões, alertas e tabela zebrada — IFSC Garopaba.</p>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+
+    <!-- Exemplo 3: alerta visual -->
+    <div class="alert alert-success d-flex align-items-center shadow-sm" role="alert">
+      <i class="bi bi-check-circle-fill fs-5 me-2"></i>
+      <div>Layout estático carregado com sucesso. A interatividade chega no Roteiro 02 (jQuery).</div>
+    </div>
+
+    <!-- Exemplo 5: Layout Estático Completo (Grid col-md-4 + col-md-8) -->
+    <section id="cadastro" class="row g-4 mb-5">
+
+      <!-- Exemplo 2: Formulário dentro de um Card -->
+      <div class="col-12 col-md-4">
+        <div class="card shadow h-100">
+          <div class="card-header bg-primary text-white fw-bold">
+            <i class="bi bi-person-plus-fill me-1"></i> Novo Cliente
+          </div>
+          <div class="card-body">
+            <form id="formCadastro">
+              <div class="mb-3">
+                <label for="nome" class="form-label">Nome completo</label>
+                <input type="text" id="nome" class="form-control" placeholder="Ex: Ana Souza" required>
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">E-mail</label>
+                <input type="email" id="email" class="form-control" placeholder="ana@email.com" required>
+              </div>
+              <div class="mb-3">
+                <label for="cidade" class="form-label">Cidade</label>
+                <select id="cidade" class="form-select">
+                  <option selected>Garopaba</option>
+                  <option>Imbituba</option>
+                  <option>Paulo Lopes</option>
+                </select>
+              </div>
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="aceite">
+                <label class="form-check-label" for="aceite">Aceito receber novidades</label>
+              </div>
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i> Salvar Cliente</button>
+                <button type="reset" class="btn btn-outline-secondary"><i class="bi bi-eraser me-1"></i> Limpar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exemplo 4: Tabela responsiva, zebrada e com hover -->
+      <div class="col-12 col-md-8">
+        <div class="card shadow h-100">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span class="fw-bold"><i class="bi bi-table me-1"></i> Clientes Cadastrados</span>
+            <span class="badge bg-primary rounded-pill">3 registros</span>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="table-dark">
+                  <tr>
+                    <th>#</th><th>Nome</th><th>E-mail</th><th>Cidade</th><th>Status</th><th>Ação</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td><td>Ana Souza</td><td>ana@email.com</td><td>Garopaba</td>
+                    <td><span class="badge bg-success">Ativo</span></td>
+                    <td><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td>2</td><td>Bruno Lima</td><td>bruno@email.com</td><td>Imbituba</td>
+                    <td><span class="badge bg-warning text-dark">Pendente</span></td>
+                    <td><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td>3</td><td>Carla Dias</td><td>carla@email.com</td><td>Paulo Lopes</td>
+                    <td><span class="badge bg-secondary">Inativo</span></td>
+                    <td><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exemplo 1 e 3: Grid responsivo com Cards e botões -->
+    <section id="componentes">
+      <h2 class="h4 fw-bold mb-3"><i class="bi bi-grid-3x3-gap-fill me-1 text-primary"></i> Grid Responsivo &amp; Cards</h2>
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h3 class="h5 card-title"><i class="bi bi-phone text-primary me-1"></i> Celular</h3>
+              <p class="card-text">Em telas pequenas cada card ocupa 100% da largura (<code>col-12</code>).</p>
+              <a href="#cadastro" class="btn btn-primary btn-sm">Ir ao cadastro</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h3 class="h5 card-title"><i class="bi bi-tablet text-success me-1"></i> Tablet</h3>
+              <p class="card-text">A partir de 768px os cards ficam lado a lado em 50% (<code>col-md-6</code>).</p>
+              <button type="button" class="btn btn-success btn-sm">Botão de sucesso</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-12 col-lg-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h3 class="h5 card-title"><i class="bi bi-laptop text-danger me-1"></i> Desktop</h3>
+              <p class="card-text">Acima de 992px são três colunas de 33,3% (<code>col-lg-4</code>).</p>
+              <button type="button" class="btn btn-outline-danger btn-sm">Botão vazado</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-2">
+        <div class="col-12 col-md-6">
+          <div class="alert alert-warning mb-0"><i class="bi bi-exclamation-triangle-fill me-1"></i> Alerta de atenção.</div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="alert alert-info mb-0"><i class="bi bi-info-circle-fill me-1"></i> Alerta informativo.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-dark text-white-50 py-3 text-center small">
+    Programação para a Internet 2 — IFSC Câmpus Garopaba
+  </footer>
+
+  <!-- Modal de exemplo -->
+  <div class="modal fade" id="modalSobre" tabindex="-1" aria-labelledby="modalSobreLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalSobreLabel">Sobre o Roteiro 01</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">Layout estático da aplicação de Cadastro de Clientes, base para o Roteiro 02.</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap Bundle JS (navbar colapsável e modal) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
